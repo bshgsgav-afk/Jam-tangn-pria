@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXETIME | Luxury Watches</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <div class="logo">LUXE<span>TIME</span></div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Collection</a>
+        <a href="#about">About</a>
+    </nav>
+    <div class="header-actions">
+        <button onclick="showLogin()">LOGIN</button>
+        <button onclick="showCart()">🛒 <span id="cartCount">0</span></button>
+    </div>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="gold">THE ART OF TIME</p>
+        <h1>TIMELESS<br><span>LUXURY</span></h1>
+        <p>Temukan koleksi jam tangan mewah dengan desain elegan dan kualitas premium.</p>
+        <a href="#products" class="main-btn">EXPLORE COLLECTION</a>
+    </div>
+</section>
+
+<section class="brands">
+    <span>ROLEX</span>
+    <span>OMEGA</span>
+    <span>PATEK PHILIPPE</span>
+    <span>AUDEMARS PIGUET</span>
+</section>
+
+<section class="products-section" id="products">
+    <p class="gold center">OUR COLLECTION</p>
+    <h2>Exclusive Timepieces</h2>
+
+    <div class="tools">
+        <input type="text" id="search" placeholder="Cari jam tangan..." oninput="renderProducts()">
+        <select id="category" onchange="renderProducts()">
+            <option value="all">Semua Brand</option>
+            <option value="Rolex">Rolex</option>
+            <option value="Omega">Omega</option>
+            <option value="Patek Philippe">Patek Philippe</option>
+            <option value="Audemars Piguet">Audemars Piguet</option>
+        </select>
+    </div>
+
+    <div class="product-grid" id="productList"></div>
+</section>
+
+<section class="about" id="about">
+    <p class="gold">ABOUT LUXETIME</p>
+    <h2>Elegance Never Goes Out of Time</h2>
+    <p>Kami menghadirkan pilihan jam tangan mewah untuk melengkapi gaya dan karakter Anda.</p>
+</section>
+
+<footer>
+    <h2>LUXE<span>TIME</span></h2>
+    <p>Luxury Watches. Timeless Stories.</p>
+    <p>© 2026 LUXETIME. All Rights Reserved.</p>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+    <div class="modal-box">
+        <button class="close" onclick="closeModal()">✕</button>
+        <h2>Welcome Back</h2>
+        <p>Login ke akun LUXETIME</p>
+
+        <input id="email" placeholder="Email">
+        <input id="password" type="password" placeholder="Password">
+
+        <button class="gold-btn" onclick="login()">LOGIN</button>
+
+        <p>Belum punya akun? <a onclick="showRegister()">Daftar</a></p>
+        <p class="small">Login admin dan pembeli tersedia.</p>
+    </div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div class="modal" id="registerModal">
+    <div class="modal-box">
+        <button class="close" onclick="closeModal()">✕</button>
+        <h2>Create Account</h2>
+        <input id="regName" placeholder="Nama lengkap">
+        <input id="regEmail" placeholder="Email">
+        <input id="regPassword" type="password" placeholder="Password">
+        <button class="gold-btn" onclick="register()">DAFTAR</button>
+        <p><a onclick="showLogin()">Kembali ke login</a></p>
+    </div>
+</div>
+
+<!-- CART -->
+<div class="modal" id="cartModal">
+    <div class="modal-box cart-box">
+        <button class="close" onclick="closeModal()">✕</button>
+        <h2>Keranjang Belanja</h2>
+        <div id="cartItems"></div>
+        <h3 id="total">Total: Rp0</h3>
+        <button class="gold-btn" onclick="checkout()">CHECKOUT</button>
+    </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div class="modal" id="adminModal">
+    <div class="modal-box admin-box">
+        <button class="close" onclick="closeModal()">✕</button>
+        <h2>ADMIN DASHBOARD</h2>
+        <p>Kelola koleksi LUXETIME</p>
+
+        <input id="newName" placeholder="Nama jam">
+        <input id="newBrand" placeholder="Brand">
+        <input id="newPrice" type="number" placeholder="Harga">
+        <input id="newImage" placeholder="URL gambar produk">
+
+        <button class="gold-btn" onclick="addProduct()">+ TAMBAH PRODUK</button>
+
+        <h3>Daftar Produk</h3>
+        <div id="adminProducts"></div>
+
+        <h3>Pesanan Pembeli</h3>
+        <div id="orders"></div>
+    </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
